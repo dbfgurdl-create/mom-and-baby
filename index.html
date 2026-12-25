@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맘앤베이비</title>
+<style>
+body{margin:0;background:#f6f7f1;color:#34483b;font-family:Arial,sans-serif;padding:22px}
+header{font-size:23px;font-weight:bold;margin-bottom:30px}
+h1{font-size:25px;line-height:1.5}
+.hero{background:#718b78;color:white;padding:25px;border-radius:22px;margin:25px 0}
+.hero h2{font-size:30px}
+button{background:#718b78;color:white;border:0;padding:12px 18px;border-radius:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;border-radius:18px;padding:18px;min-height:90px}
+.card b{display:block;margin-top:12px}
+.checks{background:white;padding:18px;border-radius:18px}
+label{display:block;padding:12px 0}
+small{color:#788078}
+footer{margin-top:25px;font-size:12px;color:#788078}
+</style>
+</head>
+<body>
+<header>🌿 맘앤베이비</header>
+<h1>엄마와 아기가 함께하는<br>소중한 하루 💚</h1>
+<p>오늘도 건강하게 함께 자라고 있어요.</p>
+
+<div class="hero">
+<p>우리 아기는 지금</p>
+<h2 id="week">예정일을 등록해 주세요</h2>
+<p id="remain">아기의 성장 여정을 시작해요.</p>
+<button onclick="setDue()">출산 예정일 등록</button>
+</div>
+
+<h3>무엇을 확인할까요?</h3>
+<div class="grid">
+<div class="card">👶<b>태아 성장</b><small>주차별 아기 발달</small></div>
+<div class="card">🤰<b>산모 건강</b><small>건강 상태 기록</small></div>
+<div class="card">🩺<b>병원·검진</b><small>검진 일정 확인</small></div>
+<div class="card">🧸<b>출산·육아 준비</b><small>준비물 체크</small></div>
+</div>
+
+<h3>오늘의 체크리스트 ✨</h3>
+<div class="checks">
+<label><input type="checkbox"> 물 충분히 마시기</label>
+<label><input type="checkbox"> 영양제 확인하기</label>
+<label><input type="checkbox"> 충분히 휴식하기</label>
+<label><input type="checkbox"> 병원 일정 확인하기</label>
+</div>
+
+<footer>건강 정보는 참고용이며 진단이나 치료를 대신하지 않습니다. 궁금한 점은 담당 의료진과 상담하세요.</footer>
+
+<script>
+function setDue(){
+ let date=prompt("출산 예정일을 입력하세요 (예: 2027-06-01)");
+ if(!date)return;
+ localStorage.setItem("due",date);
+ update();
+}
+function update(){
+ let date=localStorage.getItem("due");
+ if(!date)return;
+ let days=Math.ceil((new Date(date)-new Date())/86400000);
+ let passed=280-days;
+ if(passed<0||passed>280){
+  document.getElementById("week").innerText="예정일을 확인해 주세요";
+  return;
+ }
+ document.getElementById("week").innerText=Math.floor(passed/7)+"주 "+passed%7+"일";
+ document.getElementById("remain").innerText="출산 예정일까지 "+days+"일 남았어요.";
+}
+update();
+</script>
+</body>
+</html>
