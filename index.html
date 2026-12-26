@@ -137,6 +137,38 @@ select{
 
 </div>
 
+<!-- 산모 건강 기록 -->
+<div id="health" style="display:none;background:white;border-radius:20px;padding:20px;margin-top:20px;">
+
+<h2>🤰 산모 건강 기록</h2>
+<p>오늘의 건강 상태를 기록해 보세요.</p>
+
+<label>📅 기록 날짜</label>
+<input type="date" id="healthDate">
+
+<label>⚖️ 체중 (kg)</label>
+<input type="number" id="healthWeight" placeholder="예: 62.5" step="0.1">
+
+<label>🩺 혈압 (수축기/이완기)</label>
+<input type="text" id="healthBp" placeholder="예: 120/80">
+
+<label>🩸 혈당 (mg/dL)</label>
+<input type="number" id="healthSugar" placeholder="예: 95">
+
+<label>💚 오늘의 컨디션</label>
+<textarea id="healthMemo" placeholder="오늘 몸 상태를 기록해 보세요." style="width:100%;height:80px;box-sizing:border-box;"></textarea>
+
+<br><br>
+
+<button onclick="saveHealth()">기록 저장하기</button>
+
+<h3>📋 건강 기록 목록</h3>
+<div id="healthRecords">아직 기록이 없습니다.</div>
+
+<p><small>기록은 현재 사용 중인 기기에 저장됩니다. 건강 상태에 관한 판단은 담당 의료진과 상담하세요.</small></p>
+
+</div>
+
 <!-- 태아 성장 정보 -->
 
 <div id="growth">
