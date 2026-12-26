@@ -4,25 +4,100 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>맘앤베이비</title>
+
 <style>
-body{margin:0;background:#f6f7f1;color:#34483b;font-family:Arial,sans-serif;padding:22px}
-header{font-size:23px;font-weight:bold;margin-bottom:30px}
+body{
+ margin:0;
+ background:#f6f7f1;
+ color:#34483b;
+ font-family:Arial,sans-serif;
+ padding:22px;
+}
+header{
+ font-size:23px;
+ font-weight:bold;
+ margin-bottom:30px;
+}
 h1{font-size:25px;line-height:1.5}
-.hero{background:#718b78;color:white;padding:25px;border-radius:22px;margin:25px 0}
+.hero{
+ background:#718b78;
+ color:white;
+ padding:25px;
+ border-radius:22px;
+ margin:25px 0;
+}
 .hero h2{font-size:30px}
-button{background:#718b78;color:white;border:0;padding:12px 18px;border-radius:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;border-radius:18px;padding:18px;min-height:90px}
-.card b{display:block;margin-top:12px}
-.checks{background:white;padding:18px;border-radius:18px}
-label{display:block;padding:12px 0}
+button{
+ background:#718b78;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:20px;
+ cursor:pointer;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.card{
+ background:white;
+ border-radius:18px;
+ padding:18px;
+ min-height:90px;
+ cursor:pointer;
+}
+.card b{
+ display:block;
+ margin-top:12px;
+}
+.checks{
+ background:white;
+ padding:18px;
+ border-radius:18px;
+}
+label{
+ display:block;
+ padding:12px 0;
+}
 small{color:#788078}
-footer{margin-top:25px;font-size:12px;color:#788078}
+footer{
+ margin-top:25px;
+ font-size:12px;
+ color:#788078;
+}
+#growth{
+ display:none;
+ background:white;
+ border-radius:20px;
+ padding:20px;
+ margin-top:20px;
+}
+#growth h2{color:#718b78}
+#growth p{line-height:1.8}
+select{
+ padding:12px;
+ border-radius:12px;
+ border:1px solid #ddd;
+ margin:10px 0;
+ width:100%;
+}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:20px;
+}
+.nav button{flex:1}
 </style>
 </head>
+
 <body>
+
 <header>🌿 맘앤베이비</header>
+
 <h1>엄마와 아기가 함께하는<br>소중한 하루 💚</h1>
+
 <p>오늘도 건강하게 함께 자라고 있어요.</p>
 
 <div class="hero">
@@ -33,14 +108,63 @@ footer{margin-top:25px;font-size:12px;color:#788078}
 </div>
 
 <h3>무엇을 확인할까요?</h3>
+
 <div class="grid">
-<div class="card">👶<b>태아 성장</b><small>주차별 아기 발달</small></div>
-<div class="card">🤰<b>산모 건강</b><small>건강 상태 기록</small></div>
-<div class="card">🩺<b>병원·검진</b><small>검진 일정 확인</small></div>
-<div class="card">🧸<b>출산·육아 준비</b><small>준비물 체크</small></div>
+
+<div class="card" onclick="showGrowth()">
+👶
+<b>태아 성장</b>
+<small>주차별 아기 발달</small>
+</div>
+
+<div class="card">
+🤰
+<b>산모 건강</b>
+<small>건강 상태 기록</small>
+</div>
+
+<div class="card">
+🩺
+<b>병원·검진</b>
+<small>검진 일정 확인</small>
+</div>
+
+<div class="card">
+🧸
+<b>출산·육아 준비</b>
+<small>준비물 체크</small>
+</div>
+
+</div>
+
+<!-- 태아 성장 정보 -->
+
+<div id="growth">
+
+<h2>👶 우리 아기의 성장</h2>
+
+<p>궁금한 임신 주차를 선택해 보세요.</p>
+
+<select id="weekSelect" onchange="showWeek()">
+</select>
+
+<h2 id="growthTitle"></h2>
+
+<p id="growthText"></p>
+
+<p id="growthSize"></p>
+
+<div class="nav">
+<button onclick="moveWeek(-1)">이전 주차</button>
+<button onclick="moveWeek(1)">다음 주차</button>
+</div>
+
+<p><small>태아의 성장 속도와 크기는 개인마다 차이가 있습니다.</small></p>
+
 </div>
 
 <h3>오늘의 체크리스트 ✨</h3>
+
 <div class="checks">
 <label><input type="checkbox"> 물 충분히 마시기</label>
 <label><input type="checkbox"> 영양제 확인하기</label>
@@ -48,28 +172,173 @@ footer{margin-top:25px;font-size:12px;color:#788078}
 <label><input type="checkbox"> 병원 일정 확인하기</label>
 </div>
 
-<footer>건강 정보는 참고용이며 진단이나 치료를 대신하지 않습니다. 궁금한 점은 담당 의료진과 상담하세요.</footer>
+<footer>
+건강 정보는 참고용이며 진단이나 치료를 대신하지 않습니다.
+궁금한 점은 담당 의료진과 상담하세요.
+</footer>
 
 <script>
+
+const growthData = [
+["수정 전후 초기 단계","임신 주수는 마지막 생리 시작일부터 계산해요.","아직 태아 크기를 측정하기 어려워요."],
+["착상 준비","수정란이 자궁에 착상하는 과정이 진행돼요.","아직 매우 작은 세포 단계예요."],
+["초기 발달","태아의 기본 구조가 만들어지기 시작해요.","매우 작은 배아 단계예요."],
+["심장 발달 시작","심장과 신경계의 초기 구조가 발달해요.","수 mm 정도의 초기 배아예요."],
+["심장 박동 확인 시기","심장과 뇌, 척수의 발달이 진행돼요.","초음파에서 심장 박동이 관찰되기도 해요."],
+["팔다리 발달","팔과 다리의 싹이 나타나기 시작해요.","완두콩 정도의 크기예요."],
+["얼굴 발달","눈과 귀, 입의 기본 구조가 발달해요.","블루베리 정도의 크기예요."],
+["주요 기관 발달","주요 장기와 신체 구조가 빠르게 발달해요.","강낭콩 정도의 크기예요."],
+["태아기 시작","배아에서 태아로 발달 단계가 바뀌어요.","포도 정도의 크기예요."],
+["움직임 발달","관절과 손가락, 발가락이 발달해요.","작은 딸기 정도의 크기예요."],
+["얼굴 형태 발달","얼굴 윤곽과 귀가 점차 뚜렷해져요.","무화과 정도의 크기예요."],
+["손가락 발달","손가락과 발가락이 구분되고 움직임이 활발해져요.","라임 정도의 크기예요."],
+["성장 속도 증가","뼈와 근육이 발달하고 몸의 균형이 변해요.","복숭아 정도의 크기예요."],
+["얼굴 성장","얼굴의 형태가 더 뚜렷해져요.","레몬 정도의 크기예요."],
+["움직임 증가","팔과 다리의 움직임이 활발해져요.","사과 정도의 크기예요."],
+["골격 발달","뼈가 단단해지기 시작하고 근육이 발달해요.","아보카도 정도의 크기예요."],
+["청각 발달","귀와 청각 기관이 발달해요.","배 정도의 크기예요."],
+["움직임 활발","태아가 몸을 움직이고 자세를 바꾸기 시작해요.","고구마 정도의 크기예요."],
+["감각 발달","감각 기관과 신경계가 계속 발달해요.","망고 정도의 크기예요."],
+["태동 확인 시기","엄마가 태동을 느끼기 시작할 수 있어요.","바나나 정도의 크기예요."],
+["신체 비율 변화","다리와 팔이 자라고 몸의 비율이 변해요.","당근 정도의 크기예요."],
+["청각 반응","소리에 반응하기 시작할 수 있어요.","파파야 정도의 크기예요."],
+["피부 발달","피부와 혈관이 발달하고 몸이 성장해요.","큰 망고 정도의 크기예요."],
+["뇌 발달","뇌와 신경계가 빠르게 발달해요.","옥수수 정도의 크기예요."],
+["폐 발달","폐와 호흡을 위한 구조가 발달해요.","콜리플라워 정도의 크기예요."],
+["눈 발달","눈을 뜨고 감는 움직임이 나타날 수 있어요.","상추 정도의 크기예요."],
+["수면 주기","잠을 자고 깨는 패턴이 발달해요.","콜리플라워보다 조금 커져요."],
+["뇌와 신경 발달","뇌의 연결과 감각 기능이 계속 발달해요.","가지 정도의 크기예요."],
+["폐 성숙 진행","폐가 계속 발달하고 호흡 연습을 해요.","버터넛 스쿼시 정도의 크기예요."],
+["피부 변화","피부 아래 지방이 쌓이기 시작해요.","양배추 정도의 크기예요."],
+["면역 발달","면역 체계가 발달하고 체중이 늘어요.","코코넛 정도의 크기예요."],
+["뇌 발달 지속","뇌와 신경계가 계속 발달해요.","멜론 정도의 크기예요."],
+["체중 증가","지방이 쌓이며 몸이 통통해지기 시작해요.","파인애플 정도의 크기예요."],
+["폐 발달 지속","폐의 성숙이 계속 진행돼요.","멜론 정도의 크기예요."],
+["빛 반응","밝고 어두운 환경에 반응할 수 있어요.","허니듀 멜론 정도의 크기예요."],
+["체중 증가","체중이 빠르게 증가하고 피부가 매끄러워져요.","큰 멜론 정도의 크기예요."],
+["출산 준비","폐와 뇌가 계속 성숙하고 출산을 준비해요.","수박 정도의 크기예요."],
+["성숙 단계","몸의 주요 기관이 출생을 준비해요.","출생에 가까운 크기로 성장해요."],
+["만삭에 가까워요","대부분의 주요 기관이 출생에 필요한 수준으로 발달해요.","아기가 계속 체중을 늘려요."],
+["출산 예정 시기","아기가 세상에 나올 준비를 마쳐가는 시기예요.","출산 시기는 개인마다 달라요."]
+];
+
 function setDue(){
  let date=prompt("출산 예정일을 입력하세요 (예: 2027-06-01)");
  if(!date)return;
+
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+  alert("날짜를 2027-06-01 형식으로 입력해 주세요.");
+  return;
+ }
+
+ let d=new Date(date+"T00:00:00");
+
+ if(isNaN(d.getTime()) ||
+    d.toISOString().slice(0,10)!==date){
+  alert("올바른 날짜를 입력해 주세요.");
+  return;
+ }
+
  localStorage.setItem("due",date);
  update();
 }
+
+function getPregnancy(){
+ let date=localStorage.getItem("due");
+ if(!date)return null;
+
+ let due=new Date(date+"T00:00:00");
+ let today=new Date();
+ today.setHours(0,0,0,0);
+
+ let days=Math.round((due-today)/86400000);
+ let passed=280-days;
+
+ if(passed<0||passed>280)return null;
+
+ return {
+  days:days,
+  week:Math.floor(passed/7),
+  day:passed%7
+ };
+}
+
 function update(){
  let date=localStorage.getItem("due");
  if(!date)return;
- let days=Math.ceil((new Date(date)-new Date())/86400000);
- let passed=280-days;
- if(passed<0||passed>280){
+
+ let p=getPregnancy();
+
+ if(!p){
   document.getElementById("week").innerText="예정일을 확인해 주세요";
+  document.getElementById("remain").innerText="";
   return;
  }
- document.getElementById("week").innerText=Math.floor(passed/7)+"주 "+passed%7+"일";
- document.getElementById("remain").innerText="출산 예정일까지 "+days+"일 남았어요.";
+
+ document.getElementById("week").innerText=
+ p.week+"주 "+p.day+"일";
+
+ document.getElementById("remain").innerText=
+ "출산 예정일까지 "+p.days+"일 남았어요.";
+
 }
+
+function showGrowth(){
+ document.getElementById("growth").style.display="block";
+
+ let select=document.getElementById("weekSelect");
+
+ if(select.options.length===0){
+  for(let i=1;i<=40;i++){
+   let option=document.createElement("option");
+   option.value=i;
+   option.textContent="임신 "+i+"주";
+   select.appendChild(option);
+  }
+ }
+
+ let p=getPregnancy();
+
+ if(p){
+  select.value=Math.max(1,Math.min(40,p.week||1));
+ }else{
+  select.value=1;
+ }
+
+ showWeek();
+
+ document.getElementById("growth").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function showWeek(){
+ let week=Number(document.getElementById("weekSelect").value);
+ let data=growthData[week-1];
+
+ document.getElementById("growthTitle").innerText=
+ "임신 "+week+"주 💚";
+
+ document.getElementById("growthText").innerText=
+ "👶 "+data[0]+"\n"+data[1];
+
+ document.getElementById("growthSize").innerText=
+ "📏 성장 특징: "+data[2];
+}
+
+function moveWeek(change){
+ let select=document.getElementById("weekSelect");
+ let next=Number(select.value)+change;
+
+ if(next<1||next>40)return;
+
+ select.value=next;
+ showWeek();
+}
+
 update();
+
 </script>
+
 </body>
 </html>
