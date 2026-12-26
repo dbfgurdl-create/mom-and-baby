@@ -255,6 +255,126 @@ const growthData = [
 ];
 
 function setDue(){
+  function showHealth(){
+ document.getElementById("health").style.display="block";
+ document.getElementById("healthDate").value=
+ new Date().toISOString().slice(0,10);
+
+ renderHealth();
+
+ document.getElementById("health").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function saveHealth(){
+
+ let date=document.getElementById("healthDate").value;
+ let weight=document.getElementById("healthWeight").value;
+ let bp=document.getElementById("healthBp").value;
+ let sugar=document.getElementById("healthSugar").value;
+ let memo=document.getElementById("healthMemo").value;
+
+ if(!date){
+  alert("날짜를 입력해 주세요.");
+  return;
+ }
+
+ if(!weight&&!bp&&!sugar&&!memo){
+  alert("건강 정보를 하나 이상 입력해 주세요.");
+  return;
+ }
+
+ let records=JSON.parse(
+  localStorage.getItem("healthRecords")||"[]"
+ );
+
+ records.unshift({
+  date:date,
+  weight:weight,
+  bp:bp,
+  sugar:sugar,
+  memo:memo
+ });
+
+ localStorage.setItem(
+  "healthRecords",
+  JSON.stringify(records)
+ );
+
+ document.getElementById("healthWeight").value="";
+ document.getElementById("healthBp").value="";
+ document.getElementById("healthSugar").value="";
+ document.getElementById("healthMemo").value="";
+
+ renderHealth();
+
+ alert("건강 기록이 저장되었습니다!");
+}
+
+function renderHealth(){
+
+ let records=JSON.parse(
+  localStorage.getItem("healthRecords")||"[]"
+ );
+
+ let box=document.getElementById("healthRecords");
+
+ if(records.length===0){
+  box.innerHTML="아직 기록이 없습니다.";
+  return;
+ }
+
+ box.innerHTML="";
+
+ records.forEach(function(r,i){
+
+  let item=document.createElement("div");
+  item.style.padding="15px 0";
+  item.style.borderBottom="1px solid #eee";
+
+  let title=document.createElement("b");
+  title.textContent="📅 "+r.date;
+  item.appendChild(title);
+
+  let details=document.createElement("p");
+  details.style.lineHeight="1.8";
+  details.textContent=
+   (r.weight?"체중: "+r.weight+"kg\n":"")+
+   (r.bp?"혈압: "+r.bp+"\n":"")+
+   (r.sugar?"혈당: "+r.sugar+"mg/dL\n":"")+
+   (r.memo?"메모: "+r.memo:"");
+
+  item.appendChild(details);
+
+  let del=document.createElement("button");
+  del.textContent="삭제";
+  del.onclick=function(){
+   deleteHealth(i);
+  };
+
+  item.appendChild(del);
+  box.appendChild(item);
+ });
+}
+
+function deleteHealth(index){
+
+ if(!confirm("이 기록을 삭제할까요?"))return;
+
+ let records=JSON.parse(
+  localStorage.getItem("healthRecords")||"[]"
+ );
+
+ records.splice(index,1);
+
+ localStorage.setItem(
+  "healthRecords",
+  JSON.stringify(records)
+ );
+
+ renderHealth();
+}
  let date=prompt("출산 예정일을 입력하세요 (예: 2027-06-01)");
  if(!date)return;
 
