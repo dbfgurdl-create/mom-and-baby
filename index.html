@@ -256,24 +256,75 @@ const growthData = [
 
 function setDue(){
 
- let date=prompt("출산 예정일을 입력하세요 (예: 2027-06-01)");
- if(!date)return;
+ let input=prompt(
+  "출산 예정일을 입력하세요.\n예: 270707 또는 20270707"
+ );
 
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
-  alert("날짜를 2027-06-01 형식으로 입력해 주세요.");
-  return;
+ if(!input)return;
+
+ let date=input.trim().replace(/\s/g,"");
+
+ let year,month,day;
+
+ // 숫자 6자리: 270707 → 2027-07-07
+ if(/^\d{6}$/.test(date)){
+  year=2000+Number(date.slice(0,2));
+  month=Number(date.slice(2,4));
+  day=Number(date.slice(4,6));
  }
 
- let d=new Date(date+"T00:00:00");
+ // 숫자 8자리: 20270707 → 2027-07-07
+ else if(/^\d{8}$/.test(date)){
+  year=Number(date.slice(0,4));
+  month=Number(date.slice(4,6));
+  day=Number(date.slice(6,8));
+ }
 
- if(isNaN(d.getTime()) ||
-    d.toISOString().slice(0,10)!==date){
+ // 구분 기호가 있는 날짜
+ else{
+  date=date
+   .replace(/년|월/g,"-")
+   .replace(/일/g,"")
+   .replace(/[./]/g,"-");
+
+  let match=date.match(/^(\d{2}|\d{4})-(\d{1,2})-(\d{1,2})$/);
+
+  if(!match){
+   alert("날짜 형식을 확인해 주세요.");
+   return;
+  }
+
+  year=Number(match[1]);
+  if(match[1].length===2)year+=2000;
+
+  month=Number(match[2]);
+  day=Number(match[3]);
+ }
+
+ // 실제 날짜 확인
+ let d=new Date(year,month-1,day);
+
+ if(
+  !Number.isFinite(year) ||
+  year<2000 ||
+  d.getFullYear()!==year ||
+  d.getMonth()!==month-1 ||
+  d.getDate()!==day
+ ){
   alert("올바른 날짜를 입력해 주세요.");
   return;
  }
 
- localStorage.setItem("due",date);
+ let result=
+  year+"-"+
+  String(month).padStart(2,"0")+"-"+
+  String(day).padStart(2,"0");
+
+ localStorage.setItem("due",result);
+
  update();
+
+ alert("출산 예정일이 등록되었습니다!");
 }
 
  function showHealth(){
