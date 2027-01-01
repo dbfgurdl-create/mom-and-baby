@@ -8,7 +8,28 @@
 <link rel="apple-touch-icon" href="/mom-and-baby/icon-192.png">
 <title>맘앤베이비</title>
 
-<style>body{color:#34483b;background:#f6f7f1;margin:0;padding:22px;font-family:Arial,sans-serif}header{margin-bottom:30px;font-size:23px;font-weight:700}h1{font-size:25px;line-height:1.5}.hero{color:#fff;background:#718b78;border-radius:22px;margin:25px 0;padding:25px}.hero h2{font-size:30px}button{color:#fff;cursor:pointer;background:#718b78;border:0;border-radius:20px;padding:12px 18px}.grid{grid-template-columns:1fr 1fr;gap:12px;display:grid}.card{cursor:pointer;background:#fff;border-radius:18px;min-height:90px;padding:18px}.card b{margin-top:12px;display:block}.checks{background:#fff;border-radius:18px;padding:18px}label{padding:12px 0;display:block}small{color:#788078}footer{color:#788078;margin-top:25px;font-size:12px}#growth{background:#fff;border-radius:20px;margin-top:20px;padding:20px;display:none}#growth h2{color:#718b78}#growth p{line-height:1.8}select{border:1px solid #ddd;border-radius:12px;width:100%;margin:10px 0;padding:12px}.nav{justify-content:space-between;gap:10px;margin-top:20px;display:flex}.nav button{flex:1}</style>
+<style>body{color:#34483b;background:#f6f7f1;margin:0;padding:22px;font-family:Arial,sans-serif}header{margin-bottom:30px;font-size:23px;font-weight:700}h1{font-size:25px;line-height:1.5}.hero{color:#fff;background:#718b78;border-radius:22px;margin:25px 0;padding:25px}.hero h2{font-size:30px}button{color:#fff;cursor:pointer;background:#718b78;border:0;border-radius:20px;padding:12px 18px}.grid{grid-template-columns:1fr 1fr;gap:12px;display:grid}.card{cursor:pointer;background:#fff;border-radius:18px;min-height:90px;padding:18px}.card b{margin-top:12px;display:block}.checks{background:#fff;border-radius:18px;padding:18px}label{padding:12px 0;display:block}small{color:#788078}footer{color:#788078;margin-top:25px;font-size:12px}#growth{background:#fff;border-radius:20px;margin-top:20px;padding:20px;display:none}#growth h2{color:#718b78}#growth p{line-height:1.8}select{border:1px solid #ddd;border-radius:12px;width:100%;margin:10px 0;padding:12px}.nav{justify-content:space-between;gap:10px;margin-top:20px;display:flex}.nav button{flex:1}.panel-close{
+ float:right;
+ background:#e9eee8;
+ color:#34483b;
+ border-radius:50%;
+ width:36px;
+ height:36px;
+ padding:0;
+ font-size:19px;
+ font-weight:bold;
+}
+
+.panel-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+}
+
+.panel-title h2{
+ margin:0;
+}</style>
   <script type="module" crossorigin src="/assets/index-C4-3MkTz.js"></script>
 </head>
 
@@ -60,7 +81,10 @@
 <!-- 산모 건강 기록 -->
 <div id="health" style="display:none;background:white;border-radius:20px;padding:20px;margin-top:20px;">
 
-<h2>🤰 산모 건강 기록</h2>
+<div class="panel-title">
+ <h2>🤰 산모 건강 기록</h2>
+ <button class="panel-close" onclick="closePanel('health')">✕</button>
+</div>
 <p>오늘의 건강 상태를 기록해 보세요.</p>
 
 <div style="background:#f6f7f1;border-radius:15px;padding:15px;margin:20px 0;">
@@ -103,7 +127,10 @@
 
 <div id="growth">
 
-<h2>👶 우리 아기의 성장</h2>
+<div class="panel-title">
+ <h2>👶 우리 아기의 성장</h2>
+ <button class="panel-close" onclick="closePanel('growth')">✕</button>
+</div>
 
 <p>궁금한 임신 주차를 선택해 보세요.</p>
 
