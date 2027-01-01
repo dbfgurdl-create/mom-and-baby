@@ -1,0 +1,23 @@
+{
+  "name": "맘앤베이비",
+  "short_name": "맘앤베이비",
+  "description": "엄마와 아기를 위한 임신 및 육아 건강 관리 앱",
+  "start_url": "/mom-and-baby/",
+  "scope": "/mom-and-baby/",
+  "display": "standalone",
+  "background_color": "#f6f7f1",
+  "theme_color": "#f6f7f1",
+  "lang": "ko-KR",
+  "icons": [
+    {
+      "src": "/mom-and-baby/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/mom-and-baby/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

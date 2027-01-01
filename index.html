@@ -3,93 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/mom-and-baby/manifest.json">
+<meta name="theme-color" content="#f6f7f1">
+<link rel="apple-touch-icon" href="/mom-and-baby/icon-192.png">
 <title>맘앤베이비</title>
 
-<style>
-body{
- margin:0;
- background:#f6f7f1;
- color:#34483b;
- font-family:Arial,sans-serif;
- padding:22px;
-}
-header{
- font-size:23px;
- font-weight:bold;
- margin-bottom:30px;
-}
-h1{font-size:25px;line-height:1.5}
-.hero{
- background:#718b78;
- color:white;
- padding:25px;
- border-radius:22px;
- margin:25px 0;
-}
-.hero h2{font-size:30px}
-button{
- background:#718b78;
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:20px;
- cursor:pointer;
-}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.card{
- background:white;
- border-radius:18px;
- padding:18px;
- min-height:90px;
- cursor:pointer;
-}
-.card b{
- display:block;
- margin-top:12px;
-}
-.checks{
- background:white;
- padding:18px;
- border-radius:18px;
-}
-label{
- display:block;
- padding:12px 0;
-}
-small{color:#788078}
-footer{
- margin-top:25px;
- font-size:12px;
- color:#788078;
-}
-#growth{
- display:none;
- background:white;
- border-radius:20px;
- padding:20px;
- margin-top:20px;
-}
-#growth h2{color:#718b78}
-#growth p{line-height:1.8}
-select{
- padding:12px;
- border-radius:12px;
- border:1px solid #ddd;
- margin:10px 0;
- width:100%;
-}
-.nav{
- display:flex;
- justify-content:space-between;
- gap:10px;
- margin-top:20px;
-}
-.nav button{flex:1}
-</style>
+<style>body{color:#34483b;background:#f6f7f1;margin:0;padding:22px;font-family:Arial,sans-serif}header{margin-bottom:30px;font-size:23px;font-weight:700}h1{font-size:25px;line-height:1.5}.hero{color:#fff;background:#718b78;border-radius:22px;margin:25px 0;padding:25px}.hero h2{font-size:30px}button{color:#fff;cursor:pointer;background:#718b78;border:0;border-radius:20px;padding:12px 18px}.grid{grid-template-columns:1fr 1fr;gap:12px;display:grid}.card{cursor:pointer;background:#fff;border-radius:18px;min-height:90px;padding:18px}.card b{margin-top:12px;display:block}.checks{background:#fff;border-radius:18px;padding:18px}label{padding:12px 0;display:block}small{color:#788078}footer{color:#788078;margin-top:25px;font-size:12px}#growth{background:#fff;border-radius:20px;margin-top:20px;padding:20px;display:none}#growth h2{color:#718b78}#growth p{line-height:1.8}select{border:1px solid #ddd;border-radius:12px;width:100%;margin:10px 0;padding:12px}.nav{justify-content:space-between;gap:10px;margin-top:20px;display:flex}.nav button{flex:1}</style>
+  <script type="module" crossorigin src="/assets/index-C4-3MkTz.js"></script>
 </head>
 
 <body>
@@ -142,6 +62,16 @@ select{
 
 <h2>🤰 산모 건강 기록</h2>
 <p>오늘의 건강 상태를 기록해 보세요.</p>
+
+<div style="background:#f6f7f1;border-radius:15px;padding:15px;margin:20px 0;">
+  <h3>🍎 아이폰 건강 앱 연동</h3>
+  <p>아이폰 건강 앱의 걸음 수, 심박수, 수면 정보를 불러옵니다.</p>
+  <button type="button" id="readDeviceHealth">건강 앱 데이터 불러오기</button>
+  <p id="deviceHealthStatus">버튼을 눌러 건강 데이터를 불러오세요.</p>
+  <p>🚶 걸음 수: <b id="deviceSteps">-</b></p>
+  <p>❤️ 심박수: <b id="deviceHeartRate">-</b></p>
+  <p>😴 수면: <b id="deviceSleep">-</b></p>
+</div>
 
 <label>📅 기록 날짜</label>
 <input type="date" id="healthDate">
@@ -512,6 +442,7 @@ function moveWeek(change){
 update();
 
 </script>
+
 
 </body>
 </html>
